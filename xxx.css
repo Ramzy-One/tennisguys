@@ -1,0 +1,195 @@
+/* Color Palette & Variables */
+:root {
+  --bg-color: #050505;
+  --neon-green: #00ff9f;
+  --neon-blue: #00d4ff;
+  --neon-pink: #ff00c1;
+  --text-main: #e0e0e0;
+  --glass-bg: rgba(20, 20, 25, 0.6);
+}
+
+/* Base Styles */
+body {
+  background-color: var(--bg-color);
+  /* Adds a very subtle glowing gradient in the background */
+  background-image:
+    radial-gradient(circle at 15% 50%, rgba(0, 212, 255, 0.08), transparent 25%),
+    radial-gradient(circle at 85% 30%, rgba(255, 0, 193, 0.08), transparent 25%);
+  color: var(--text-main);
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 1.2rem;
+  margin: 0;
+  min-height: 100vh;
+  padding: 40px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Headings & Neon Effects */
+h1.main-title {
+  font-family: 'Orbitron', sans-serif;
+  color: var(--neon-pink);
+  text-transform: uppercase;
+  font-size: 4rem;
+  text-align: center;
+  text-shadow: 0 0 10px var(--neon-pink), 0 0 20px var(--neon-pink), 0 0 40px var(--neon-pink);
+  animation: flicker 3s infinite alternate; /* Neon flicker effect */
+  margin-bottom: 50px;
+}
+
+h2 {
+  font-family: 'Orbitron', sans-serif;
+  color: var(--neon-blue);
+  text-shadow: 0 0 8px var(--neon-blue), 0 0 15px var(--neon-blue);
+  font-size: 1.8rem;
+  text-align: center;
+  margin-top: 0;
+}
+
+h3.endorser {
+  font-family: 'Orbitron', sans-serif;
+  color: var(--neon-green);
+  text-shadow: 0 0 8px var(--neon-green);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* Text Styling */
+#first-p {
+  color: var(--text-main);
+  line-height: 1.6;
+  text-align: justify;
+}
+
+#second-p {
+  color: var(--neon-pink);
+  font-style: italic;
+  font-weight: 600;
+  text-shadow: 0 0 5px rgba(255, 0, 193, 0.5);
+  margin-bottom: 20px;
+}
+
+span {
+  color: var(--neon-green);
+  font-weight: bold;
+  text-shadow: 0 0 5px var(--neon-green);
+}
+
+/* Layout Containers */
+.cards-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 50px;
+  width: 100%;
+  max-width: 1200px;
+}
+
+.card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(0, 212, 255, 0.3);
+  border-radius: 20px;
+  padding: 30px;
+  max-width: 400px;
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.1), inset 0 0 15px rgba(0, 212, 255, 0.05);
+  transition: all 0.4s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.card:hover {
+  transform: translateY(-10px) scale(1.02);
+  border-color: var(--neon-blue);
+  box-shadow: 0 0 30px rgba(0, 212, 255, 0.4), inset 0 0 20px rgba(0, 212, 255, 0.2);
+}
+
+/* Images */
+.img-t {
+  max-width: 90%;
+  height: auto;
+  border-radius: 10px;
+  filter: drop-shadow(0 0 15px rgba(0, 255, 159, 0.4));
+  margin: 15px 0;
+  transition: filter 0.3s ease;
+}
+
+.card:hover .img-t {
+  filter: drop-shadow(0 0 25px rgba(0, 255, 159, 0.8));
+}
+
+/* Interactive Elements (Buttons) */
+a {
+  display: inline-block;
+  color: var(--neon-pink);
+  text-decoration: none;
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  border: 2px solid var(--neon-pink);
+  padding: 8px 15px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 10px rgba(255, 0, 193, 0.2);
+  margin-right: 10px;
+  margin-bottom: 10px;
+}
+
+a:hover {
+  background: var(--neon-pink);
+  color: #000;
+  box-shadow: 0 0 20px var(--neon-pink), 0 0 40px var(--neon-pink);
+  text-shadow: none;
+}
+
+ul {
+  list-style-type: none;
+  padding: 0;
+  width: 100%;
+}
+
+li {
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+li p {
+  margin: 5px 0;
+}
+
+/* Horizontal Rules */
+hr {
+  width: 100%;
+  border: none;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--neon-blue), transparent);
+  margin: 25px 0;
+}
+
+#hr_last {
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--neon-pink), var(--neon-blue), var(--neon-green), transparent);
+  box-shadow: 0 0 20px var(--neon-blue);
+  border-radius: 50%;
+  margin-top: 60px;
+  width: 80%;
+  max-width: 800px;
+}
+
+/* Flicker Animation for Title */
+@keyframes flicker {
+  0%, 18%, 22%, 25%, 53%, 57%, 100% {
+    text-shadow: 0 0 10px var(--neon-pink), 0 0 20px var(--neon-pink), 0 0 40px var(--neon-pink);
+    opacity: 1;
+  }
+  20%, 24%, 55% {
+    text-shadow: none;
+    opacity: 0.8;
+  }
+}
